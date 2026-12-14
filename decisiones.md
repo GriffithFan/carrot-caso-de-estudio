@@ -44,19 +44,23 @@ la sincronización es un trabajo programado y no una consulta en vivo.
 
 ## 2. Un predio es *código + incidencia*, no sólo el código
 
-**Contexto.** Al principio el código del establecimiento era único: un código, un registro.
-Parecía natural, porque el código identifica una escuela.
+**Contexto.** Al principio el código del predio era único: un código, un registro. Parecía
+natural, porque el código identifica un lugar físico, y un lugar no se duplica. (Un predio
+es el terreno, no la institución: adentro puede funcionar un solo establecimiento o varios,
+cada uno con su propia clave.)
 
-Pero el cliente abre **incidencias de trabajo** distintas sobre la misma escuela a lo largo
-del tiempo: un mantenimiento en marzo, una reingeniería en noviembre. Con el código único,
-la única salida era reusar el registro y pisarle la incidencia vieja.
+Pero el trabajo no entra por predio: entra por **incidencia**. La incidencia es la orden de
+trabajo — qué hay que hacer (un mantenimiento, una reingeniería, una mudanza, una
+reinstalación), con sus comentarios y auditorías, y con los cronogramas colgando de ella. El
+mismo predio puede recibir incidencias distintas con meses de diferencia. Con el código
+único, la única salida era reusar el registro y pisarle la incidencia vieja.
 
 **Decisión.** El código dejó de ser único. La identidad es el par *código + incidencia*, y
 toda resolución pasa por una única función.
 
 **Por qué.** Pisar la incidencia vieja borraba el rastro del trabajo anterior. El daño
 concreto: al archivar un predio ya facturado se perdía el técnico que lo había resuelto, y
-con él su crédito en el ranking y en la liquidación. Un trabajo nuevo sobre la misma escuela
+con él su crédito en el ranking y en la liquidación. Un trabajo nuevo sobre el mismo predio
 **es** trabajo nuevo; que compartan el código no los hace el mismo registro.
 
 **Lo que cuesta.** Buscar por código a secas pasó a ser ambiguo. Cualquier proceso que tome
@@ -64,8 +68,15 @@ un código de un archivo del cliente tiene que desambiguar, o elige un registro 
 scripts que corren una sola vez sobre datos reales abortan si el par no identifica
 exactamente una fila.
 
-Esta es la decisión que más me enseñó, y la que más caro salió aplicar tarde: cambiar la
-identidad de una entidad con años de datos encima obliga a revisar todo lo que la consulta.
+**Lo que más me enseñó** no es que el modelo estuviera mal de entrada, sino *por qué* parecía
+bien. El contrato siempre permitió volver al mismo predio; lo que faltaba era volumen. Con
+pocas incidencias por mes un predio no llegaba a repetirse, y los datos nunca mostraron un caso
+que contradijera el supuesto. Después la operación mejoró, el volumen creció, el mismo predio
+empezó a volver meses más tarde con otra incidencia, y el supuesto se cayó solo.
+
+Que algo no aparezca en los datos no prueba que el dominio lo prohíba: puede estar esperando
+escala. Y cambiar la identidad de una entidad con años de datos encima obliga a revisar todo
+lo que la consulta — es la migración más cara que hice.
 
 ---
 

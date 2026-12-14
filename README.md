@@ -17,8 +17,9 @@ Autor: Ulises Lazarte · [perfil](https://github.com/GriffithFan) ·
 ## El problema
 
 Una contratista instala y mantiene redes en escuelas. El trabajo entra por el CRM del
-cliente, lo ejecutan técnicos repartidos en cientos de kilómetros, y se cobra **por predio
-terminado y conforme**.
+cliente como **incidencias** — una orden de trabajo atada a un predio —, lo ejecutan
+técnicos repartidos en cientos de kilómetros, y se cobra **por predio terminado y
+conforme**.
 
 Antes de Carrot eso se seguía con planillas. El problema de fondo no era falta de datos:
 era que vivían en lugares distintos y nadie podía responder *"¿esto se puede facturar?"*
@@ -136,12 +137,14 @@ ninguna excepción:
 - Un filtro por provincia que dejaba pasar 449 de 461 registros, porque la provincia estaba
   cargada en dos grafías y una tenía tilde. El filtro "funcionaba". Desde entonces
   normalizo sin diacríticos y valido contra un segundo criterio independiente.
-- Asumir que el código del predio era único. Identificaba la escuela, no el trabajo: dos
-  trabajos distintos en la misma escuela compartían registro y se pisaban. Cambiar la
-  identidad de una entidad con años de datos encima es la migración más cara que hice.
-- Un documento que se nombraba sólo con el número de predio: dos trabajos de la misma
-  escuela compartían archivo y regenerar uno borraba el otro. Cuarenta y nueve casos, y
-  nadie se dio cuenta hasta que se buscó uno viejo.
+- Asumir que el código del predio era único. Identificaba el lugar, no el trabajo: dos
+  incidencias distintas sobre el mismo predio compartían registro y se pisaban. El supuesto
+  no era absurdo, era de cuando entraba poco trabajo: aguantó hasta que subió el volumen y
+  el mismo predio empezó a volver. Cambiar la identidad de una entidad con años de datos
+  encima es la migración más cara que hice.
+- Un documento que se nombraba sólo con el número de predio: dos trabajos del mismo predio
+  compartían archivo y regenerar uno borraba el otro. Cuarenta y nueve casos, y nadie se dio
+  cuenta hasta que se buscó uno viejo.
 
 **Medir antes de optimizar.** Una pantalla iba lenta y el diagnóstico obvio era el servidor.
 Lo medí: eran 2,16 MB de JavaScript y 900 filas renderizadas de una. El servidor no tenía
