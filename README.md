@@ -1,8 +1,10 @@
 # Carrot — caso de estudio
 
 Sistema de gestión de operaciones de campo para el despliegue y mantenimiento de redes
-Cisco Meraki en escuelas de varias provincias argentinas. Está en producción, lo usan unos
-treinta y cinco técnicos todos los días, y de sus números sale lo que se factura.
+en escuelas de varias provincias argentinas. Está en producción, lo usan unos treinta y
+cinco técnicos todos los días, y de sus números sale lo que se factura.
+
+Por confidencialidad no se nombra al cliente ni al fabricante de los equipos.
 
 **El código es privado.** Esto es el problema que resuelve, las decisiones que tomé, lo que
 costó cada una y lo que haría distinto. Sin código y sin datos de la operación.
